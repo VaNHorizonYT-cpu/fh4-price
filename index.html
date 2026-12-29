@@ -11,19 +11,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&display=swap" rel="stylesheet">
 
 <style>
-  /* ========================================================
-     ШРИФТ MULLER EXTRABOLD DEMO
-     Положи файлы шрифта рядом с этим html (например в папку /fonts/)
-     и пропиши сюда пути. Форматы woff2/woff/ttf — какие у тебя есть.
-     Пока файла нет — используется Oswald (похожий жирный узкий шрифт).
-     ======================================================== */
   @font-face {
-  font-family: 'MullerExtraBold';
-  src: url('fonts/muller.ttf') format('truetype');
-  font-weight: 800;
-  font-style: normal;
-  font-display: swap;
-}
+    font-family: 'MullerExtraBold';
+    src: url('fonts/muller.ttf') format('truetype');
+    font-weight: 800;
+    font-style: normal;
+    font-display: swap;
+  }
 
   :root {
     --bg: #0a0613;
@@ -32,7 +26,11 @@
     --violet-glow: rgba(141, 107, 255, 0.65);
     --pink: #ff3d94;
     --pink-glow: rgba(255, 61, 148, 0.6);
-    --text-light: #f3f0ff;
+    --btn-dark: #090611;
+    --btn-dark-2: #120c20;
+    --text-grad-top: #ffffff;
+    --text-grad-mid: #e6dcff;
+    --text-grad-bot: #b9a4ff;
   }
 
   * { box-sizing: border-box; }
@@ -50,11 +48,10 @@
     max-height: 100vh;
     overflow: hidden;
 
-    /* Сюда вставишь свою финальную картинку с машиной/логотипом/дымом */
-    background-image: url('Site-vanQ.png');
+    background-image: url('Van-Site.png');
     background-size: cover;
     background-position: center;
-    background-color: #1a1326; /* на случай пока картинки нет */
+    background-color: #1a1326;
   }
 
   /* ---------- Кнопки ---------- */
@@ -84,8 +81,23 @@
     font-size: clamp(16px, 2.1vw, 26px);
     line-height: 1.1;
     cursor: pointer;
-    border: none;
-    transition: transform 0.25s ease;
+    background: linear-gradient(180deg, var(--btn-dark-2) 0%, var(--btn-dark) 100%);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+
+  .btn-label {
+    display: inline-block;
+    background: linear-gradient(
+      180deg,
+      var(--text-grad-top) 0%,
+      var(--text-grad-mid) 52%,
+      var(--text-grad-bot) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 2px 6px rgba(141, 107, 255, 0.45))
+            drop-shadow(0 2px 0 rgba(0, 0, 0, 0.9));
   }
 
   .btn:focus-visible {
@@ -97,28 +109,36 @@
     .btn:hover { transform: translateY(-4px) scale(1.03); }
   }
 
-  /* Главная кнопка — платные услуги: яркая, пульсирующая */
+  /* Главная кнопка — платные услуги: чёрная заливка, акцентная рамка и пульсация */
   .btn-primary {
-    color: #fff;
-    background: linear-gradient(135deg, var(--pink) 0%, var(--violet) 100%);
-    box-shadow: 0 0 18px var(--pink-glow), 0 0 40px var(--violet-glow);
+    border: 2px solid var(--pink);
+    box-shadow:
+      inset 0 0 18px rgba(255, 61, 148, 0.16),
+      0 0 18px var(--pink-glow),
+      0 0 36px var(--violet-glow);
     animation: pulse-glow 2.4s ease-in-out infinite;
   }
 
-  /* Вторичная кнопка — бесплатно: спокойнее, контурная */
+  /* Вторичная кнопка — бесплатно: чёрная заливка, спокойная сиреневая рамка */
   .btn-secondary {
-    color: var(--violet-light);
-    background: rgba(20, 12, 36, 0.55);
-    border: 2px solid var(--violet-light);
-    box-shadow: 0 0 12px var(--violet-glow);
+    border: 2px solid rgba(201, 184, 255, 0.85);
+    box-shadow:
+      inset 0 0 14px rgba(141, 107, 255, 0.12),
+      0 0 14px rgba(141, 107, 255, 0.45);
   }
 
   @keyframes pulse-glow {
     0%, 100% {
-      box-shadow: 0 0 18px var(--pink-glow), 0 0 36px var(--violet-glow);
+      box-shadow:
+        inset 0 0 18px rgba(255, 61, 148, 0.16),
+        0 0 18px var(--pink-glow),
+        0 0 36px var(--violet-glow);
     }
     50% {
-      box-shadow: 0 0 30px var(--pink-glow), 0 0 55px var(--violet-glow);
+      box-shadow:
+        inset 0 0 24px rgba(255, 61, 148, 0.26),
+        0 0 30px var(--pink-glow),
+        0 0 54px var(--violet-glow);
     }
   }
 
@@ -127,7 +147,6 @@
     .btn { transition: none; }
   }
 
-  /* Небольшая адаптация на узких экранах — кнопки друг под другом */
   @media (max-width: 560px) {
     .hero-buttons {
       flex-direction: column;
@@ -141,11 +160,13 @@
 <body>
 
   <section class="hero">
-    <!-- твоя финальная картинка (машина + VAN + логотип + дым) подставится через background-image выше -->
-
     <div class="hero-buttons">
-      <a href="#paid" class="btn btn-primary">⚡ Платные услуги ⚡</a>
-      <a href="#free" class="btn btn-secondary">⭐ Бесплатно</a>
+      <a href="#paid" class="btn btn-primary">
+        <span class="btn-label">⚡ Платные услуги ⚡</span>
+      </a>
+      <a href="#free" class="btn btn-secondary">
+        <span class="btn-label">⭐ Бесплатно</span>
+      </a>
     </div>
   </section>
 
