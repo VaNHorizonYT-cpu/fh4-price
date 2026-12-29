@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VAN — Платные услуги</title>
+
+<!-- Фолбэк-шрифт (похож по духу на Muller ExtraBold), пока не положишь свой файл -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&display=swap" rel="stylesheet">
+
+<style>
+  @font-face {
+    font-family: 'MullerExtraBold';
+    src: url('fonts/muller.ttf') format('truetype');
+    font-weight: 800;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  :root {
+    --bg: #0a0613;
+    --violet: #8d6bff;
+    --violet-light: #c9b8ff;
+    --violet-glow: rgba(141, 107, 255, 0.65);
+    --pink: #ff3d94;
+    --pink-glow: rgba(255, 61, 148, 0.6);
+    --btn-dark: #090611;
+    --btn-dark-2: #120c20;
+    --text-grad-top: #ffffff;
+    --text-grad-mid: #e6dcff;
+    --text-grad-bot: #b9a4ff;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    min-height: 100%;
+    background: var(--bg);
+    font-family: 'MullerExtraBold', 'Oswald', sans-serif;
+  }
+
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 36px 20px;
+
+    /* Сюда подставишь своё фото фона */
+    background-image: url('Site2.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: #12151c;
+  }
+
+  /* Лёгкая вуаль поверх фона для читаемости кнопок */
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(10, 6, 19, 0.35) 0%, rgba(10, 6, 19, 0.78) 100%);
+    pointer-events: none;
+  }
+
+  .menu-list {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 560px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    text-align: center;
+    text-decoration: none;
+    font-family: inherit;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    padding: clamp(14px, 2vw, 20px) clamp(18px, 3vw, 32px);
+    border-radius: 10px;
+    font-size: clamp(16px, 2vw, 24px);
+    line-height: 1.15;
+    cursor: pointer;
+    background: linear-gradient(180deg, var(--btn-dark-2) 0%, var(--btn-dark) 100%);
+    border: 2px solid rgba(201, 184, 255, 0.85);
+    box-shadow:
+      inset 0 0 14px rgba(141, 107, 255, 0.14),
+      0 0 14px rgba(141, 107, 255, 0.45);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+
+  .btn-label {
+    display: inline-block;
+    background: linear-gradient(
+      180deg,
+      var(--text-grad-top) 0%,
+      var(--text-grad-mid) 52%,
+      var(--text-grad-bot) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 2px 6px rgba(141, 107, 255, 0.45))
+            drop-shadow(0 2px 0 rgba(0, 0, 0, 0.9));
+  }
+
+  /* Первая кнопка — главный акцент с пульсацией, как на главной */
+  .btn-primary {
+    border-color: var(--pink);
+    box-shadow:
+      inset 0 0 18px rgba(255, 61, 148, 0.16),
+      0 0 18px var(--pink-glow),
+      0 0 36px var(--violet-glow);
+    animation: pulse-glow 2.4s ease-in-out infinite;
+  }
+
+  .btn:focus-visible {
+    outline: 3px solid var(--violet-light);
+    outline-offset: 3px;
+  }
+
+  @media (hover: hover) {
+    .btn:hover {
+      transform: translateY(-4px) scale(1.02);
+      border-color: var(--pink);
+      box-shadow:
+        inset 0 0 22px rgba(255, 61, 148, 0.22),
+        0 0 22px var(--pink-glow),
+        0 0 42px var(--violet-glow);
+    }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow:
+        inset 0 0 18px rgba(255, 61, 148, 0.16),
+        0 0 18px var(--pink-glow),
+        0 0 36px var(--violet-glow);
+    }
+    50% {
+      box-shadow:
+        inset 0 0 24px rgba(255, 61, 148, 0.26),
+        0 0 30px var(--pink-glow),
+        0 0 54px var(--violet-glow);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn-primary { animation: none; }
+    .btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+  <main class="hero">
+    <nav class="menu-list" aria-label="Платные услуги">
+      <a href="#enhanced-sound" class="btn btn-primary">
+        <span class="btn-label">FH4 Enhanced sound</span>
+      </a>
+      <a href="#credits-wheelspins" class="btn">
+        <span class="btn-label">FH4 Кредиты / WHEELSPINS</span>
+      </a>
+      <a href="#all-dlc" class="btn">
+        <span class="btn-label">FH4 All-DLC</span>
+      </a>
+      <a href="#accounts" class="btn">
+        <span class="btn-label">FH4 аккаунты с прогрессом</span>
+      </a>
+      <a href="#unban" class="btn">
+        <span class="btn-label">FH4 Unban</span>
+      </a>
+    </nav>
+  </main>
+
+</body>
+</html>
