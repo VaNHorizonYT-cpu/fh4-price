@@ -50,7 +50,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 36px 20px;
+    padding: 28px 20px 88px; /* небольшой сдвиг списка услуг чуть выше центра */
 
     /* Сюда подставишь своё фото фона */
     background-image: url('Site2.png');
@@ -128,6 +128,15 @@
     animation: pulse-glow 2.4s ease-in-out infinite;
   }
 
+  /* Кнопка возврата под списком услуг */
+  .btn-back {
+    margin-top: 8px;
+    padding: clamp(12px, 1.6vw, 16px) 24px;
+    font-size: clamp(15px, 1.7vw, 20px);
+    border-color: rgba(201, 184, 255, 0.6);
+    opacity: 0.95;
+  }
+
   .btn:focus-visible {
     outline: 3px solid var(--violet-light);
     outline-offset: 3px;
@@ -183,6 +192,10 @@
       </a>
       <a href="#unban" class="btn">
         <span class="btn-label">FH4 Unban</span>
+      </a>
+
+      <a href="./" class="btn btn-back">
+        <span class="btn-label">← На главную</span>
       </a>
     </nav>
   </main>
