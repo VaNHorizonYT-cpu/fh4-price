@@ -50,9 +50,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 28px 20px 88px; /* небольшой сдвиг списка услуг чуть выше центра */
+    padding: 28px 20px 88px;
 
-    /* Сюда подставишь своё фото фона */
     background-image: url('Site2.png');
     background-size: cover;
     background-position: center;
@@ -60,7 +59,6 @@
     background-color: #12151c;
   }
 
-  /* Лёгкая вуаль поверх фона для читаемости кнопок */
   .hero::before {
     content: "";
     position: absolute;
@@ -118,7 +116,6 @@
             drop-shadow(0 2px 0 rgba(0, 0, 0, 0.9));
   }
 
-  /* Первая кнопка — главный акцент с пульсацией, как на главной */
   .btn-primary {
     border-color: var(--pink);
     box-shadow:
@@ -128,7 +125,6 @@
     animation: pulse-glow 2.4s ease-in-out infinite;
   }
 
-  /* Кнопка возврата под списком услуг */
   .btn-back {
     margin-top: 8px;
     padding: clamp(12px, 1.6vw, 16px) 24px;
@@ -178,7 +174,7 @@
 
   <main class="hero">
     <nav class="menu-list" aria-label="Платные услуги">
-      <a href="sound.html" class="card-btn"
+      <a href="sound.html" class="btn btn-primary">
         <span class="btn-label">FH4 Enhanced sound</span>
       </a>
       <a href="#credits-wheelspins" class="btn">
