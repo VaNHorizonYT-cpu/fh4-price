@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VAN — FH4 Enhanced sound</title>
+
+<!-- Фолбэк-шрифт -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&display=swap" rel="stylesheet">
+
+<style>
+  @font-face {
+    font-family: 'MullerExtraBold';
+    src: url('fonts/muller.ttf') format('truetype');
+    font-weight: 800;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  :root {
+    --bg: #12151c;
+    --violet: #8d6bff;
+    --violet-light: #c9b8ff;
+    --violet-glow: rgba(141, 107, 255, 0.65);
+    --pink: #ff3d94;
+    --pink-glow: rgba(255, 61, 148, 0.6);
+    --btn-dark: #090611;
+    --btn-dark-2: #120c20;
+    --text-grad-top: #ffffff;
+    --text-grad-mid: #e6dcff;
+    --text-grad-bot: #b9a4ff;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background: var(--bg);
+    font-family: 'MullerExtraBold', 'Oswald', sans-serif;
+  }
+
+  /* Растяжение на весь экран с привязкой к верху (Вариант 2) */
+  .banner-wrap {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    background-color: var(--bg);
+    background-image: url('5.png');
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+    overflow: hidden;
+  }
+
+  /* --- КЛИКАБЕЛЬНАЯ КАРТИНКА YOUTUBE (справа вверху) --- */
+  .yt-demo {
+    position: absolute;
+    top: 4%;
+    right: 3%;
+    z-index: 2;
+    width: clamp(200px, 22vw, 340px);
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+    overflow: hidden;
+    text-decoration: none;
+    border: 2px solid rgba(201, 184, 255, 0.85);
+    background: rgba(9, 6, 17, 0.85);
+    box-shadow:
+      0 8px 24px rgba(0, 0, 0, 0.6),
+      0 0 18px rgba(141, 107, 255, 0.45);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .yt-demo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    opacity: 0.85;
+    transition: opacity 0.25s ease, transform 0.35s ease;
+  }
+
+  .yt-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: linear-gradient(90deg, var(--pink), var(--violet));
+    color: #ffffff;
+    font-size: clamp(10px, 0.9vw, 13px);
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    padding: 3px 10px;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    z-index: 2;
+  }
+
+  .yt-play {
+    position: absolute;
+    width: clamp(44px, 4vw, 60px);
+    height: clamp(44px, 4vw, 60px);
+    border-radius: 50%;
+    background: rgba(9, 6, 17, 0.78);
+    border: 2px solid var(--pink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 18px var(--pink-glow);
+    z-index: 2;
+    transition: transform 0.25s ease, background 0.25s ease;
+  }
+
+  .yt-play::after {
+    content: "";
+    display: block;
+    margin-left: 4px;
+    border-style: solid;
+    border-width: 10px 0 10px 18px;
+    border-color: transparent transparent transparent #ffffff;
+  }
+
+  .yt-demo:hover {
+    transform: translateY(-4px) scale(1.03);
+    border-color: var(--pink);
+    box-shadow:
+      0 12px 30px rgba(0, 0, 0, 0.7),
+      0 0 24px var(--pink-glow),
+      0 0 40px var(--violet-glow);
+  }
+
+  .yt-demo:hover img {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+
+  .yt-demo:hover .yt-play {
+    transform: scale(1.1);
+    background: var(--pink);
+  }
+
+  /* --- БЛОК КНОПОК (внизу по середине) --- */
+  .actions {
+    position: absolute;
+    bottom: 6%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(12px, 1.4vw, 20px);
+    width: max-content;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-family: inherit;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    padding: clamp(11px, 1.3vw, 15px) clamp(24px, 2.8vw, 38px);
+    border-radius: 10px;
+    font-size: clamp(14px, 1.4vw, 20px);
+    line-height: 1.15;
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+
+  /* Кнопка Назад (левее) */
+  .btn-back {
+    background: linear-gradient(180deg, var(--btn-dark-2) 0%, var(--btn-dark) 100%);
+    border: 2px solid rgba(201, 184, 255, 0.85);
+    box-shadow:
+      inset 0 0 14px rgba(141, 107, 255, 0.14),
+      0 0 14px rgba(141, 107, 255, 0.45);
+  }
+
+  .btn-back .btn-label {
+    display: inline-block;
+    background: linear-gradient(
+      180deg,
+      var(--text-grad-top) 0%,
+      var(--text-grad-mid) 52%,
+      var(--text-grad-bot) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 2px 6px rgba(141, 107, 255, 0.45))
+            drop-shadow(0 2px 0 rgba(0, 0, 0, 0.9));
+  }
+
+  .btn-back:hover {
+    transform: translateY(-4px) scale(1.02);
+    border-color: var(--pink);
+    box-shadow:
+      inset 0 0 22px rgba(255, 61, 148, 0.22),
+      0 0 22px var(--pink-glow),
+      0 0 42px var(--violet-glow);
+  }
+
+  /* Кнопка Заказать в Telegram (правее) */
+  .btn-order {
+    background: linear-gradient(90deg, var(--pink) 0%, var(--violet) 100%);
+    border: 2px solid rgba(255, 255, 255, 0.45);
+    color: #ffffff;
+    box-shadow:
+      0 6px 20px rgba(0, 0, 0, 0.5),
+      0 0 18px var(--pink-glow);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
+  }
+
+  .btn-order:hover {
+    transform: translateY(-4px) scale(1.03);
+    border-color: #ffffff;
+    box-shadow:
+      0 10px 28px rgba(0, 0, 0, 0.65),
+      0 0 26px var(--pink-glow),
+      0 0 44px var(--violet-glow);
+  }
+
+  /* Адаптив под мобильные экраны */
+  @media (max-width: 768px) {
+    .yt-demo {
+      top: auto;
+      bottom: 92px;
+      right: 50%;
+      transform: translateX(50%);
+      width: 240px;
+    }
+    .yt-demo:hover {
+      transform: translateX(50%) translateY(-4px) scale(1.02);
+    }
+    .actions {
+      bottom: 20px;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <main class="banner-wrap">
+
+    <!-- Кликабельное превью YouTube -->
+    <a href="https://youtu.be/6ICB3peX6iA?si=lNNzarCiV_zOjy_e" target="_blank" rel="noopener noreferrer" class="yt-demo" aria-label="Смотреть демонстрацию звука на YouTube">
+      <span class="yt-badge">YOUTUBE DEMO</span>
+      <span class="yt-play" aria-hidden="true"></span>
+      <img src="yt-preview.jpg" alt="Демонстрация звука FH4 Enhanced sound">
+    </a>
+
+    <!-- Две кнопки внизу по середине -->
+    <div class="actions">
+      <a href="paid.html" class="btn btn-back">
+        <span class="btn-label">← Назад</span>
+      </a>
+      <!-- Замени ТВОЙ_USERNAME на свой ник в Telegram без @ -->
+      <a href="https://t.me/VanqQuished" target="_blank" rel="noopener noreferrer" class="btn btn-order">
+        Заказать
+      </a>
+    </div>
+
+  </main>
+
+</body>
+</html>
